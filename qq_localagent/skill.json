@@ -1,0 +1,87 @@
+{
+  "id": "qq_localagent",
+  "name": "LocalAgent 本地安全执行",
+  "version": "0.6.0",
+  "apiVersion": 1,
+  "enabledByDefault": false,
+  "category": "utility",
+  "description": "主人私聊工作模式下访问预先授权的多个项目目录，浏览、搜索、读取代码，并通过差异提案和确认流程修改文件。",
+  "author": "t1643916-cmd",
+  "permissions": [],
+  "settings": {
+    "ownerId": "",
+    "workspace": "localagent_workspace",
+    "maxFileBytes": 1048576,
+    "maxResults": 100,
+    "taskTimeoutMs": 60000,
+    "maxConcurrentTasks": 1,
+    "workSecret": "",
+    "workIdleMinutes": 30,
+    "workMaxMinutes": 120,
+    "projectRoots": ""
+  },
+  "configSchema": {
+    "ownerId": {
+      "type": "string",
+      "title": "主人 QQ 号",
+      "description": "只有该 QQ 号可以在私聊中调用本地工具。",
+      "label": "主人 QQ 号"
+    },
+    "workspace": {
+      "type": "string",
+      "title": "工作区目录",
+      "description": "相对于 QQ-Agent data 目录的工作区名称。",
+      "label": "工作区目录"
+    },
+    "maxFileBytes": {
+      "type": "number",
+      "title": "单文件最大字节数",
+      "default": 1048576,
+      "label": "单文件最大字节数"
+    },
+    "maxResults": {
+      "type": "number",
+      "title": "最大搜索结果数",
+      "default": 100,
+      "label": "最大搜索结果数"
+    },
+    "taskTimeoutMs": {
+      "type": "number",
+      "title": "任务超时（毫秒）",
+      "default": 60000,
+      "label": "任务超时（毫秒）"
+    },
+    "maxConcurrentTasks": {
+      "type": "number",
+      "title": "最大并发任务数",
+      "default": 1,
+      "label": "最大并发任务数"
+    },
+    "workSecret": {
+      "type": "string",
+      "title": "主人工作暗号",
+      "description": "私聊发送 !开工 暗号 启动工作模式。留空时禁止启动；暗号在消息入口校验，不发送给模型。",
+      "label": "主人工作暗号"
+    },
+    "workIdleMinutes": {
+      "type": "number",
+      "title": "无操作自动退出（分钟）",
+      "description": "主人连续无新消息达到该时间后自动回到日常聊天模式。",
+      "default": 30,
+      "label": "无操作自动退出（分钟）"
+    },
+    "workMaxMinutes": {
+      "type": "number",
+      "title": "最长工作模式时长（分钟）",
+      "description": "单次启动的最长有效时长，到期自动回到日常聊天模式。",
+      "default": 120,
+      "label": "最长工作模式时长（分钟）"
+    },
+    "projectRoots": {
+      "type": "string",
+      "title": "额外授权项目目录",
+      "description": "每行一个项目别名=绝对路径，例如 demo=D:\\Projects\\demo。仅访问这里列出的目录；不要配置整个磁盘根目录。",
+      "label": "额外授权项目目录"
+    }
+  }
+}
